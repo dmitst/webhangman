@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loading puzzle...</title>
+</head>
+<body>
+  <div id="localExtension" hidden>
+    <!-- Add this project's UI here; it will be moved into .gameTile. -->
+     TEST
+  </div>
+  <p id="loadError" role="alert" hidden></p>
+
+  <script>
+    const mainUrl = "https://dmitst.github.io/webcommon/index.html";
+
+    async function loadMain() {
+      const extension = document.getElementById("localExtension");
+      const response = await fetch(mainUrl);
+      if (!response.ok) {
+        throw new Error(`Could not load the shared page (${response.status}).`);
+      }
+
+      const html = await response.text();
+      const main = new DOMParser().parseFromString(html, "text/html");
+      const gameTile = main.querySelector(".gameTile");
+      const remoteScript = main.querySelector("script[src]");
+      if (!gameTile || !remoteScript) {
+        throw new Error("The shared page is missing .gameTile or its script.");
+      }
+
+      document.title = main.title;
+      for (const stylesheet of main.querySelectorAll('link[rel="stylesheet"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = new URL(stylesheet.getAttribute("href"), mainUrl);
+        document.head.append(link);
+      }
+      for (const style of main.querySelectorAll("style")) {
+        document.head.append(style.cloneNode(true));
+      }
+
+      document.body.innerHTML = main.body.innerHTML;
+      extension.hidden = false;
+      document.querySelector(".gameTile").append(extension);
+
+      const script = document.createElement("script");
+      script.src = new URL(remoteScript.getAttribute("src"), mainUrl);
+      script.async = false;
+      await new Promise((resolve, reject) => {
+        script.onload = resolve;
+        script.onerror = () => reject(
+          new Error("Could not load the shared page's JavaScript.")
+        );
+        document.head.append(script);
+      });
+      if (typeof window.onload === "function") {
+        window.onload();
+      }
+    }
+
+    loadMain().catch((error) => {
+      const message = document.createElement("p");
+      message.setAttribute("role", "alert");
+      message.textContent = error.message;
+      document.body.replaceChildren(message);
+    });
+  </script>
+</body>
+</html>
