@@ -1,0 +1,115 @@
+.hangman-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 3.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.hangman-clue {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #f0f8ff;
+  text-align: center;
+}
+
+.hangman-clue p {
+  margin: 0;
+}
+
+.hangman-word {
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.hangman-letter {
+  display: inline-flex;
+  width: 2rem;
+  height: 2.5rem;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 2px solid #1f2937;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hangman-drawing {
+  min-height: 12rem;
+}
+
+.hangman-figure {
+  width: 10rem;
+  height: 12rem;
+  fill: none;
+  stroke: #1f2937;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.hangman-part {
+  visibility: hidden;
+}
+
+.hangman-part.is-visible {
+  visibility: visible;
+}
+
+.hangman-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hangman-controls input {
+  box-sizing: border-box;
+  width: 3rem;
+  min-height: 2.5rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.hangman-controls button {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+
+.hangman-status {
+  min-height: 1.5em;
+  margin: 0.75rem 0 0;
+  text-align: center;
+}
+
+.toolbar {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 2px;
+    margin: 2px;
+}
+
+.hangman-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+@media (max-width: 992px) {
+    .hangman-button {
+        /* width: 28px; */
+        height: 28px;
+        font-size: 14px;
+    }
+}
+
+@media (min-width: 992px) {
+    .hangman-button {
+        /* width: 40px; */
+        height: 40px;
+        font-size: 18px;
+    }
+}
