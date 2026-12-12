@@ -1,8 +1,10 @@
 const keyParser = "parseAsWord"; // for webcommon 
 const guessedLetters = new Set();
+
 let answer = "";
 let mistakes = 0;
 let finished = false;
+let repeatDeckSize = 10;
 
 function renderWord(revealAnswer = false) {
   const word = document.getElementById("hangman-word");
@@ -33,7 +35,9 @@ function startNewGame() {
      document.getElementById("hangman-clue").textContent = "No more words left";
      return;
   }
+
   answer = deck.shift();
+  document.getElementById("hangman-left-words").textContent = `${deck.length}/${thesaurus.size}`;
   document.getElementById("hangman-clue").textContent = thesaurus.get(answer) || "NO CLUE";
   renderWord();
 }
@@ -44,13 +48,11 @@ function submitLetter(letter) {
     }
     document.getElementById(`hangman-keyboard-${letter}`).classList.add("hangman-key-used");
     guessedLetters.add(letter);
-    //TODO: disable button on keyboard for this letter
     if (answer.includes(letter)) {
       renderWord();
       if ([...answer].every((character) => guessedLetters.has(character))) {
         finished = true;
         document.getElementById("hangman-word").classList.add("hangman-word-winner");
-        //TODO: winning status
         //TODO: add word to deck ? deck.add(answer)
       }  
     } else {
@@ -67,8 +69,11 @@ function solveGame() {
     finished = true;
     renderWord(true);
     document.getElementById("hangman-word").classList.add("hangman-word-loser");
-    //TODO: add word to deck ? deck.add(answer)
-    //`${deck.length}/${thesaurus.size}`
+    if(deck.length > repeatDeckSize) {
+      deck.splice(repeatDeckSize, 0, answer); 
+    } else {
+      deck.push(answer);   
+    }
   }
 }
 
