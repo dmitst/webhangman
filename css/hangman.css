@@ -113,3 +113,16 @@
         font-size: 18px;
     }
 }
+
+.hangman-key-used {
+    background-color: #e0e4eb;
+    color: #bdc2cc;
+    cursor: not-allowed;
+}
+
+.hangman-word-winner {
+    color: #16a34a;
+}
+.hangman-word-loser {
+    color: #dc2626;
+}

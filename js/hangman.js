@@ -1,6 +1,6 @@
-const answer = "market";
-//const status = document.getElementById("hangman-status");
+const keyParser = "parseAsWord"; // for webcommon 
 const guessedLetters = new Set();
+let answer = "";
 let mistakes = 0;
 let finished = false;
 
@@ -20,54 +20,105 @@ function renderWord(revealAnswer = false) {
 }
 
 function startNewGame() {
-  const parts = document.querySelectorAll(".hangman-part");
-  guessedLetters.clear();
-  mistakes = 0;
   finished = false;
-  parts.forEach((part) => part.classList.remove("is-visible"));
+  mistakes = 0;
+  guessedLetters.clear();
+  
+  document.querySelectorAll(".hangman-part").forEach((part) => part.classList.remove("is-visible"));
+  document.querySelectorAll(".hangman-key-used").forEach((button) => button.classList.remove("hangman-key-used"));
+  document.getElementById("hangman-word").classList.remove("hangman-word-winner");
+  document.getElementById("hangman-word").classList.remove("hangman-word-loser");
+
+  if (deck.length === 0) {
+     document.getElementById("hangman-clue").textContent = "No more words left";
+     return;
+  }
+  answer = deck.shift();
+  document.getElementById("hangman-clue").textContent = thesaurus.get(answer) || "NO CLUE";
   renderWord();
 }
 
-function submitLetter(ltr) {
-    if (finished) return;
-
-    const letter = ltr.trim().toLowerCase();
-    if (!/^[a-z]$/.test(letter)) {
+function submitLetter(letter) {
+    if (finished || guessedLetters.has(letter) || !/^[a-zèüöß]$/.test(letter)) {
       return;
     }
-    if (guessedLetters.has(letter)) {
-      return;
-    }
-
+    document.getElementById(`hangman-keyboard-${letter}`).classList.add("hangman-key-used");
     guessedLetters.add(letter);
+    //TODO: disable button on keyboard for this letter
     if (answer.includes(letter)) {
       renderWord();
       if ([...answer].every((character) => guessedLetters.has(character))) {
         finished = true;
-        //status.textContent = "You win! The word was MARKET.";
-      } else {
-      //  status.textContent = `Good guess: ${letter.toUpperCase()}.`;
-      }
+        document.getElementById("hangman-word").classList.add("hangman-word-winner");
+        //TODO: winning status
+        //TODO: add word to deck ? deck.add(answer)
+      }  
     } else {
-      parts[mistakes].classList.add("is-visible");
       mistakes += 1;
-      if (mistakes === parts.length) {
-        finished = true;
-        renderWord(true);
-//        status.textContent = "Game over. The word was MARKET.";
-      } else {
-//        status.textContent = `No ${letter.toUpperCase()}.`;
-      }
-    }
-    if (finished) {
-    } else {
+      document.getElementById(`hangman-part-${mistakes}`).classList.add("is-visible");
+      if (mistakes === 6) {
+        solveGame();
+      }  
     }
 }
 
+function solveGame() {
+  if (!finished) {
+    finished = true;
+    renderWord(true);
+    document.getElementById("hangman-word").classList.add("hangman-word-loser");
+    //TODO: add word to deck ? deck.add(answer)
+    //`${deck.length}/${thesaurus.size}`
+  }
+}
+
+function processSpecialKey(ch) {
+  switch(ch) {
+     case '5':
+          submitLetter('ü');
+          break;
+      case '4':
+          submitLetter('ä');
+          break;
+      case '3':
+          submitLetter('ß');
+          break;
+      case '2':
+          submitLetter('ö');
+          break;
+      case '1':
+          submitLetter('è');
+          break;
+  }
+}
+
+function processKeyPress(event) {
+  const ch = event.key.toLowerCase();
+  console.log(`Key pressed: ${ch}`);
+  if (!event.ctrlKey && !event.metaKey) {
+      if(ch.length === 1) {
+          if(ch >='a' && ch <= 'z') {
+              submitLetter(ch);
+          } else if(ch >='0' && ch <= '5') {
+              processSpecialKey(ch);
+          } else if(ch === '=') {
+             solveGame();
+          }
+      } 
+  }
+}
+
 function initPuzzle() {
-  const newGameButton = document.getElementById("hangman-new-game");
-  newGameButton.addEventListener("click", startNewGame);
-  createKeyboard({parent:document.getElementById('panel'), force: true, id: "hangman-keyboard", keyHandler:function(c) {console.info("key pressed: " + c)}});
+  document.getElementById("hangman-new-game").addEventListener("click", startNewGame);
+  document.getElementById("hangman-solve").addEventListener("click", solveGame);
+  document.getElementById("hangman-menu").addEventListener("click", showMenu);
+  document.getElementById("hangman-left-words").textContent = `${deck.length}/${thesaurus.size}`;
+  document.body.onkeydown = function(event) {
+            processKeyPress(event);
+            return false;
+        };
+  createKeyboard({parent:document.getElementById('panel'), force: true, id: "hangman-keyboard", keyHandler: submitLetter});
+  
   startNewGame();
 }
 

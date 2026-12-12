@@ -10,7 +10,7 @@
 <body>
   <div id="localExtension" hidden>
     <div class="hangman-row hangman-clue">
-      <p id="hangman-clue">A place in the middle of a city</p>
+      <p id="hangman-clue"></p>
     </div>
     <div class="hangman-row hangman-word" id="hangman-word" role="group" aria-label="Word to guess"></div>
     <div class="hangman-row hangman-drawing">
@@ -19,29 +19,29 @@
         <g class="hangman-scaffold">
           <path d="M20 180h120M40 180V20h70v20" />
         </g>
-        <g class="hangman-part" data-part="head">
+        <g class="hangman-part" data-part="head" id="hangman-part-6">
           <circle cx="110" cy="55" r="15" />
         </g>
-        <g class="hangman-part" data-part="body">
+        <g class="hangman-part" data-part="body" id="hangman-part-5">
           <path d="M110 70v50" />
         </g>
-        <g class="hangman-part" data-part="left-arm">
+        <g class="hangman-part" data-part="left-arm" id="hangman-part-1">
           <path d="m110 82-22 20" />
         </g>
-        <g class="hangman-part" data-part="right-arm">
+        <g class="hangman-part" data-part="right-arm" id="hangman-part-2">
           <path d="m110 82 22 20" />
         </g>
-        <g class="hangman-part" data-part="left-leg">
+        <g class="hangman-part" data-part="left-leg" id="hangman-part-3">
           <path d="m110 120-22 30" />
         </g>
-        <g class="hangman-part" data-part="right-leg">
+        <g class="hangman-part" data-part="right-leg" id="hangman-part-4">
           <path d="m110 120 22 30" />
         </g>
       </svg>
     </div>
     <div id="panel"></div>
     <div class="toolbar" id="toolbar">
-      <div class="button hangman-button" id="bmenu">
+      <div class="button hangman-button" id="hangman-menu">
         <!-- Menu -->
         <img src="https://dmitst.github.io/webcommon/img/menu.svg">
       </div>
@@ -49,11 +49,11 @@
         Next
         <!-- <img src="https://dmitst.github.io/webcommon/img/revert.svg"> -->
       </div>
-      <div class="button hangman-button" id="solve">
+      <div class="button hangman-button" id="hangman-solve">
         Answer
         <!-- <img src="https://dmitst.github.io/webcommon/img/question.svg"> -->
       </div>
-      <div class="button hangman-button" id="leftwords">0/0</div>
+      <div class="button hangman-button" id="hangman-left-words">0/0</div>
     </div>
   </div>
   <script src="https://dmitst.github.io/webcommon/js/loader.js"></script>
