@@ -113,7 +113,7 @@ function processKeyPress(event) {
   }
 }
 
-function initPuzzle() {
+function initializeHangman() {
   document.getElementById("hangman-new-game").addEventListener("click", startNewGame);
   document.getElementById("hangman-solve").addEventListener("click", solveGame);
   document.getElementById("hangman-menu").addEventListener("click", showMenu);
@@ -127,4 +127,4 @@ function initPuzzle() {
   startNewGame();
 }
 
-//window.addEventListener("webcommon:loaded", initializeHangman, { once: true });
+window.addEventListener("webcommon:loaded", initializeHangman, { once: true });
